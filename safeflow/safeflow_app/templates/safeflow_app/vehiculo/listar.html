@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Vehículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5 text-center">
+    
+    <div class="mb-4 text-start">
+        <a href="{% url 'inicio' %}" class="btn btn-secondary">&larr; Volver al Inicio</a>
+    </div>
+
+    <h2 class="mb-4">Listado de Vehículos</h2>
+    
+    <div class="table-responsive"> 
+        <table class="table table-striped table-hover border mx-auto" style="width: 90%;"> 
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Chasis</th>
+                    <th>Tipo</th>
+                    <th>Línea</th>
+                    <th>Modelo</th>
+                    <th>Cilindraje</th>
+                    <th>Color</th>
+                    <th>Servicio</th>
+                    <th>Clase</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vehiculos %}
+                <tr>
+                    <td>{{ v.placa }}</td>
+                    <td>{{ v.numero_chasis }}</td>
+                    <td>{{ v.tipo }}</td>
+                    <td>{{ v.linea }}</td>
+                    <td>{{ v.modelo }}</td>
+                    <td>{{ v.cilindraje }}</td>
+                    <td>{{ v.color }}</td>
+                    <td>{{ v.servicio }}</td>
+                    <td>{{ v.clase_vehiculo }}</td>
+                    <td>
+                        <a href="{% url 'actualizar_vehiculo' v.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eliminar_vehiculo' v.pk %}" 
+                           class="btn btn-sm btn-danger" 
+                           onclick="return confirm('¿Estás seguro de que quieres eliminar este vehículo?');">
+                           Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'registrar_vehiculo' %}" class="btn btn-primary">Registrar nuevo vehículo</a>
+    </div>
+</div>
+
+</body>
+</html>

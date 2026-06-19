@@ -1,0 +1,20 @@
+# --- Entorno Virtual ---
+env/
+venv/
+.env/
+
+# --- Variables de entorno (¡Muy importante!) ---
+.env
+
+# --- Configuración de Django y Base de Datos ---
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+*.log
+
+# --- Archivos de sistema y editores ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
